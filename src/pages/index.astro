@@ -9,11 +9,12 @@ import PageLayout from '@/layouts/BaseLayout.astro'
 import ProjectCard from '@/components/home/ProjectCard.astro'
 import Section from '@/components/home/Section.astro'
 import SkillLayout from '@/components/home/SkillLayout.astro'
+import shzuLogo from '@/assets/shzu-logo.png'
 import config from '@/site-config'
 
-const languages = ['Html', 'JavaScript', 'CSS', 'Shell']
-const frontend = ['TypeScript', 'Vite', 'Webpack', 'Astro']
-const backend = ['Vercel', 'Waline']
+const languages = ['Python', 'C++', 'Java', 'Shell']
+const systems = ['Linux / WSL2', 'Git', 'RISC-V', 'CMake']
+const aiTools = ['PyTorch', 'Astro', 'TypeScript']
 
 const MAX_POSTS = 10
 const allPosts = await getBlogCollection()
@@ -43,13 +44,13 @@ if (!images[imagePath])
       <div class='flex flex-col items-center gap-y-4'>
         <h1 class='text-3xl font-medium'>{config.author}</h1>
         <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
-          <Label title='Somewhere'>
+          <Label title='Shihezi / 085400 Applicant'>
             <Icon name='location' class='size-5' slot='icon' />
           </Label>
           <Label
-            title='Source code'
+            title='GitHub'
             as='a'
-            href='https://github.com/cworld1/astro-theme-pure'
+            href='https://github.com/yutaki23'
             target='_blank'
           >
             <Icon name='github' class='size-5' slot='icon' />
@@ -57,10 +58,8 @@ if (!images[imagePath])
         </div>
       </div>
 
-      {/* Get template */}
       <a
-        href='https://github.com/cworld1/astro-theme-pure'
-        target='_blank'
+        href='/projects'
         class='flex flex-row items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'
       >
         <span class='relative flex items-center justify-center'>
@@ -69,17 +68,16 @@ if (!images[imagePath])
           ></span>
           <span class='size-2 rounded-full bg-green-400'></span>
         </span>
-        <p class='font-medium text-muted-foreground'>Get Template</p>
+        <p class='font-medium text-muted-foreground'>Projects & Labs</p>
       </a>
     </section>
 
     <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
       <Section title='About'>
-        <p class='text-muted-foreground'>Developer / Designer</p>
+        <p class='text-muted-foreground'>CS Self-Learner / AI & Embodied AI</p>
         <p class='text-muted-foreground'>
-          Lorem ipsum dolor sit amet, vidit suscipit at mei. Quem denique mea id. Usu ei regione
-          indoctum dissentiunt, cu meliore fuisset mei, vel quod voluptua ne. Ex dicat impedit mel,
-          at eum oratio possit voluptatum.
+          石河子大学中药学本科在读，跨专业自学计算机与深度学习，重点关注具身智能、视觉语言模型与系统底层实验，备战
+          085400 电子信息复试。
         </p>
         <Button title='More about me' class='w-fit self-end' href='/about' variant='ahead' />
       </Section>
@@ -98,98 +96,56 @@ if (!images[imagePath])
         )
       }
 
-      {
-        /* <Section title='Experience'>
-      <Card
-        heading='Lorem Ipsum'
-        subheading='Sit amet consectetur'
-        date='Dec 2022 - Nov 2023'
-        imagePath='/src/assets/about-astro.png'
-        altText='Lorem, ipsum dolor sit'
-        imageClass='h-12 w-auto md:-start-16'
-      >
-        <ul class='ms-4 list-disc text-muted-foreground'>
-          <li>
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolore debitis recusandae, ut
-            molestiae laboriosam pariatur!
-
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, pariatur!</li>
-          </li>
-        </ul>
-      </Card>
-      <Card
-        heading='Lorem Ipsum'
-        subheading='Sit amet consectetur'
-        date='Dec 2022 - Nov 2023'
-        imagePath='/src/assets/about-astro.png'
-        altText='Lorem, ipsum dolor sit'
-        imageClass='h-12 w-auto md:-start-16'
-      />
-    </Section> */
-      }
       <Section title='Education'>
-        <Card
-          as='a'
-          heading='Lorem ipsum'
-          subheading='Lorem ipsum dolor sit amet, vidit suscipit at mei.'
-          date='August 2021 - July 2025'
-          href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-        >
-          {
-            /* <ul class='ms-4 list-disc text-muted-foreground'>
-          <li>
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolore debitis recusandae, ut
-            molestiae laboriosam pariatur!
-          </li>
-          <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, pariatur!</li>
-        </ul> */
-          }
-        </Card>
+        <div class='relative overflow-hidden rounded-xl'>
+          <Card
+            as='a'
+            heading='石河子大学 · 中药学'
+            subheading='本科在读，同步推进 CS61A/B/C、CS50X、CSAPP 与 CS144 自学'
+            date='2023.09 - 2027.06'
+            href='/about#education'
+          />
+          <Image
+            src={shzuLogo}
+            alt='石河子大学校徽'
+            class='pointer-events-none absolute -right-10 top-1/2 h-60 w-60 -translate-y-1/2 object-contain opacity-20 select-none'
+          />
+        </div>
       </Section>
 
-      <Section title='Website List'>
+      <Section title='Highlights'>
         <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
           <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='Do not go gentle into that good night'
+            href='/projects#programs'
+            heading='CS61B & Systems'
+            subheading='数据结构、世界生成与底层实验归档'
             imagePath='/src/assets/projects/1.avif'
           />
           <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='Old age burn and rave at close of day'
+            href='/projects#learnings'
+            heading='CSAPP & CS144'
+            subheading='系统编程与网络实验复盘'
             imagePath='/src/assets/projects/2.avif'
           />
           <ProjectCard
-            href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-            heading='Lorem ipsum'
-            subheading='Rage, rage against the dying of the light'
+            href='/about'
+            heading='About & Tools'
+            subheading='开发环境、履历与博客说明'
             imagePath='/src/assets/projects/3.avif'
           />
           <ProjectCard
             href='/projects'
             heading='More projects'
-            subheading='Check out more projects'
+            subheading='查看完整项目与归档列表'
             imagePath='/src/assets/projects/4.avif'
           />
         </div>
       </Section>
 
-      <Section title='Certifications'>
-        <Card
-          as='a'
-          heading='Lorem ipsum'
-          subheading='Lorem ipsum dolor sit amet, vidit suscipit at mei. Quem denique mea id. Usu ei regione indoctum dissentiunt, cu meliore fuisset mei, vel quod voluptua ne. Ex dicat impedit mel, at eum oratio possit voluptatum. Dicat ceteros cu vim. Impetus fuisset ullamcorper pri cu, his posse iisque ad, aliquam honestatis usu id.'
-          date='July 2024'
-          href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-        />
-      </Section>
-
       <Section title='Skills'>
         <SkillLayout title='Languages' skills={languages} />
-        <SkillLayout title='Frontend' skills={frontend} />
-        <SkillLayout title='Backend' skills={backend} />
+        <SkillLayout title='Systems & Tools' skills={systems} />
+        <SkillLayout title='AI & Web' skills={aiTools} />
       </Section>
     </div>
     <Quote class='mt-12' />
